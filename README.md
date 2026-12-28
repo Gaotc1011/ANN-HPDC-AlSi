@@ -30,12 +30,25 @@ pip install torch pandas numpy scikit-learn matplotlib plotly shap joblib
 
 ## Usage
 
-1. **Train the ANN model** (saves the model, scaler and training results to `models/`):
-   ```bash
-   python 1_train.py
-   ```
-2. **SHAP analysis** of the trained model (saves results to `shap_analysis/`):
-   ```bash
-   python 2_shap.py
-   ```
-3. **Composition mesh generation & prediction** (`mesh.py` / `mesh_data.csv`), followed by Pareto selection (see `selection/`).
+The main workflow is driven by `1_train.py` with command-line flags:
+
+```bash
+python 1_train.py -t    # Train the ANN model (saves model.pth, scaler and results to models/)
+python 1_train.py -v    # Validate the trained model
+python 1_train.py -p    # Property prediction over the meshed composition space
+python 1_train.py -s    # Alloy selection (Pareto-frontier screening, see selection/)
+```
+
+| Flag | Function |
+|------|----------|
+| `-t`, `--train` | Start training |
+| `-v`, `--validate` | Start validation |
+| `-p`, `--prediction` | Property prediction |
+| `-s`, `--selection` | Alloy selection |
+| `-d`, `--debug` | Activate debug information |
+
+**SHAP interpretability analysis** (`2_shap.py`, results saved to `shap_analysis/`):
+
+```bash
+python 2_shap.py        # Options: -d <dataset path>, -m <model dir>, -o <output dir>
+```
